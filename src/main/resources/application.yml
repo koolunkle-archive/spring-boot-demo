@@ -17,8 +17,14 @@ spring:
         show-sql: true # 실행되는 SQL을 콘솔에 출력
         properties:
             hibernate:
-                '[format_sql]': true # SQL 줄바꿈 정리
+                "[format_sql]": true # SQL 줄바꿈 정리
         open-in-view: false
+
+    data:
+        web:
+            pageable:
+                serialization-mode: via-dto # Page 응답을 안정적인 JSON 구조로 변환
+                max-page-size: 100          # ?size=100000 같은 과도한 요청 방지
 
 server:
     port: 8080 # 포트 충돌이 나면 8081 등으로 변경
