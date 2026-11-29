@@ -1,0 +1,24 @@
+spring:
+    application:
+        name: demo
+
+    datasource:
+        url: jdbc:h2:mem:demo # 'demo'라는 이름의 메모리 DB
+        username: sa
+        password:
+
+    h2:
+        console:
+            enabled: true # /h2-console 활성화
+
+    jpa:
+        hibernate:
+            ddl-auto: create # 실행할 때마다 Entity 기준으로 테이블 생성
+        show-sql: true # 실행되는 SQL을 콘솔에 출력
+        properties:
+            hibernate:
+                '[format_sql]': true # SQL 줄바꿈 정리
+        open-in-view: false
+
+server:
+    port: 8080 # 포트 충돌이 나면 8081 등으로 변경
