@@ -35,7 +35,7 @@ public class PostController {
     public ResponseEntity<PostResponse> create(@RequestBody @Valid PostCreateRequest request) {
         PostResponse response = postService.create(request);
         return ResponseEntity
-                .created(URI.create("/api/posts" + response.id()))
+                .created(URI.create("/api/posts/" + response.id()))
                 .body(response);
     }
 

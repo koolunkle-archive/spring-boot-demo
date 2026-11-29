@@ -6,7 +6,7 @@ import com.example.demo.post.entity.Post;
 
 public record PostResponse(
         Long id,
-        String titile,
+        String title,
         String content,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
