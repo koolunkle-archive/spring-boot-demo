@@ -36,3 +36,30 @@ Content-Type: application/json
   "title": "",
   "content": "내용"
 }
+
+### 없는 게시글 → 404
+GET http://localhost:8080/api/posts/999
+
+### 빈 제목 → 400 + 필드 에러
+POST http://localhost:8080/api/posts
+Content-Type: application/json
+
+{
+  "title": "",
+  "content": ""
+}
+
+### 깨진 JSON → 400
+POST http://localhost:8080/api/posts
+Content-Type: application/json
+
+{ "title": "제목", }
+
+### 타입 불일치 → 400
+GET http://localhost:8080/api/posts/abc
+
+### 없는 URL → 404
+GET http://localhost:8080/api/nothing
+
+### 지원하지 않는 메서드 → 405
+PATCH http://localhost:8080/api/posts/1
