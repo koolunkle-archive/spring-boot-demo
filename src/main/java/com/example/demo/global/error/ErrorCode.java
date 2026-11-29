@@ -15,7 +15,8 @@ public enum ErrorCode {
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "C999", "서버 오류가 발생했습니다"),
 
     // 게시글
-    POST_NOT_FOUND(HttpStatus.NOT_FOUND, "P001", "게시글을 찾을 수 없습니다");
+    POST_NOT_FOUND(HttpStatus.NOT_FOUND, "P001", "게시글을 찾을 수 없습니다"),
+    DUPLICATE_POST_TITLE(HttpStatus.CONFLICT, "P002", "이미 존재하는 제목입니다");
 
     private final HttpStatus status;
     private final String code;

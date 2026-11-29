@@ -16,10 +16,14 @@ public record ErrorResponse(
         return new ErrorResponse(errorCode.getCode(), errorCode.getMessage(), List.of());
     }
 
+    public static ErrorResponse of(ErrorCode errorCode, List<FieldError> errors) {
+        return new ErrorResponse(errorCode.getCode(), errorCode.getMessage(), errors);
+    }
+
     public static ErrorResponse of(ErrorCode errorCode, BindingResult bindingResult) {
         List<FieldError> errors = bindingResult.getFieldErrors().stream()
                 .map(e -> new FieldError(e.getField(), e.getDefaultMessage()))
                 .toList();
-        return new ErrorResponse(errorCode.getCode(), errorCode.getMessage(), errors);
+        return of(errorCode, errors);
     }
 }

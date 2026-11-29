@@ -5,4 +5,5 @@ import com.example.demo.post.entity.Post;
 
 public interface PostRepository extends JpaRepository<Post, Long> {
 
+    boolean existsByTitle(String title);
 }

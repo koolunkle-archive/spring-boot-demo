@@ -6,6 +6,7 @@ import com.example.demo.post.dto.PostUpdateRequest;
 
 import java.net.URI;
 
+import jakarta.validation.constraints.Positive;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -39,7 +40,7 @@ public class PostController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PostResponse> getPost(@PathVariable Long id) {
+    public ResponseEntity<PostResponse> getPost(@PathVariable @Positive Long id) {
         return ResponseEntity.ok(postService.getPost(id));
     }
 
@@ -50,12 +51,12 @@ public class PostController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PostResponse> update(@PathVariable Long id, @RequestBody @Valid PostUpdateRequest request) {
+    public ResponseEntity<PostResponse> update(@PathVariable @Positive Long id, @RequestBody @Valid PostUpdateRequest request) {
         return ResponseEntity.ok(postService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable @Positive Long id) {
         postService.delete(id);
         return ResponseEntity.noContent().build();
     }

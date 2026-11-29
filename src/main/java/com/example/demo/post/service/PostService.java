@@ -22,6 +22,9 @@ public class PostService {
 
     @Transactional
     public PostResponse create(PostCreateRequest request) {
+        if (postRepository.existsByTitle(request.title())) {
+            throw new BusinessException(ErrorCode.DUPLICATE_POST_TITLE);
+        }
         Post saved = postRepository.save(request.toEntity());
         return PostResponse.from(saved);
     }
