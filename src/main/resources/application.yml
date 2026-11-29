@@ -1,23 +1,13 @@
+# 공통 설정: 환경과 무관하게 같은 값만 둔다
+# 환경별 설정은 application-local.yml / application-prod.yml
 spring:
     application:
         name: demo
 
-    datasource:
-        url: jdbc:h2:mem:demo # 'demo'라는 이름의 메모리 DB
-        username: sa
-        password:
-
-    h2:
-        console:
-            enabled: true # /h2-console 활성화
+    profiles:
+        default: local # 프로필을 지정하지 않으면 local로 실행
 
     jpa:
-        hibernate:
-            ddl-auto: create # 실행할 때마다 Entity 기준으로 테이블 생성
-        show-sql: true # 실행되는 SQL을 콘솔에 출력
-        properties:
-            hibernate:
-                "[format_sql]": true # SQL 줄바꿈 정리
         open-in-view: false
 
     data:

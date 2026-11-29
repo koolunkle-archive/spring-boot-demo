@@ -1,0 +1,24 @@
+# 운영용 설정 템플릿
+# 실제 운영에는 MySQL/PostgreSQL 드라이버 의존성과 DB, 아래 환경변수가 필요
+spring:
+    datasource:
+        url: ${DB_URL}
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+
+    jpa:
+        hibernate:
+            ddl-auto: validate # 테이블과 Entity가 다르면 실행 실패 (절대 create 금지)
+
+springdoc:
+    api-docs:
+        enabled: false # 운영에서 Swagger 비활성화
+    swagger-ui:
+        enabled: false
+
+logging:
+    level:
+        root: info
+        '[com.example.demo]': info
+    file:
+        name: logs/demo.log # 콘솔과 함께 파일로도 저장
